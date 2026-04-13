@@ -1,14 +1,70 @@
-# astrbot-plugin-helloworld
+# astrbot_plugin_date_list_for_ai
 
-AstrBot 插件模板 / A template plugin for AstrBot plugin feature
+AstrBot 的 AI 日程记忆插件。通过自动读取本地日程文件并将其注入到 AI 的上下文中，让 AI 能够基于你的实际日程安排进行自然对话。
 
-> [!NOTE]
-> This repo is just a template of [AstrBot](https://github.com/AstrBotDevs/AstrBot) Plugin.
-> 
-> [AstrBot](https://github.com/AstrBotDevs/AstrBot) is an agentic assistant for both personal and group conversations. It can be deployed across dozens of mainstream instant messaging platforms, including QQ, Telegram, Feishu, DingTalk, Slack, LINE, Discord, Matrix, etc. In addition, it provides a reliable and extensible conversational AI infrastructure for individuals, developers, and teams. Whether you need a personal AI companion, an intelligent customer support agent, an automation assistant, or an enterprise knowledge base, AstrBot enables you to quickly build AI applications directly within your existing messaging workflows.
+## 功能特性
 
-# Supports
+- **自动注入日程**：每次与 AI 对话前，自动将今天和昨天的日程表合并到 system prompt 中，无需手动提醒 AI。
+- **AI 生成日程**：向 AI 暴露 `generate_schedule` 工具，AI 可在用户要求时自动生成当天的 Markdown 格式日程表，每天限生成一次。
+- **手动查看**：提供 `/查看日程` 和 `/查看日程 昨天` 命令，快速查看当天或前一天的日程。
+- **自动清理**：仅保留昨天和今天的日程文件，自动删除更早的历史文件，避免堆积。
 
-- [AstrBot Repo](https://github.com/AstrBotDevs/AstrBot)
-- [AstrBot Plugin Development Docs (Chinese)](https://docs.astrbot.app/dev/star/plugin-new.html)
-- [AstrBot Plugin Development Docs (English)](https://docs.astrbot.app/en/dev/star/plugin-new.html)
+## 安装方式
+
+本插件暂未上传 AstrBot 插件市场，请通过以下方式手动安装：
+
+1. 将本仓库克隆或下载到 AstrBot 的插件目录下（通常为 `data/plugins/`）。
+2. 重启 AstrBot 或执行插件重载。
+3. 插件会自动完成初始化。
+
+## 使用说明
+
+### 1. AI 自动记忆日程
+
+启用插件后，只要本地存在当天的日程文件，AI 在每次回复前都会自动读取今天和昨天的日程内容。你可以直接提问：
+
+- "我今天早上做了什么？"
+- "昨天有没有开会？"
+- "接下来要做什么？"
+
+AI 会参考日程表，以自然的方式回答。
+
+### 2. 生成当日日程
+
+插件内置 `generate_schedule` 工具。当用户要求生成今天的日程时，AI 会自动调用该工具，将生成的 Markdown 格式日程保存到本地。若当天日程已存在，则会提示用户每天只能生成一次。
+
+生成逻辑会根据 AI 当前的人设进行，内容以 AI 自身角色应做的事情为主。
+
+### 3. 手动命令
+
+| 命令 | 说明 |
+|------|------|
+| `/查看日程` | 查看今天的日程表，并标注已完成和正在进行的事项 |
+| `/查看日程 昨天` | 查看昨天的完整日程表 |
+| `/清除日程缓存` | 清除内存中的日程缓存，强制下次重新读取文件 |
+
+## 文件存储
+
+日程文件保存在 AstrBot 数据目录下：
+
+```
+<astrbot_data_path>/plugin_data/astrbot_plugin_date_list_for_ai/
+```
+
+文件名格式为 `YYYY-MM-DD.md`，可直接用文本编辑器手动修改。
+
+## 注意事项
+
+- 每天只能生成一次日程表。如需修改，请直接编辑本地的 `.md` 文件。
+- 插件会自动删除非今天/昨天的历史日程文件。如需长期备份，请定期手动拷贝。
+- 修改本地文件后，可执行 `/清除日程缓存` 使变更立即生效。
+
+## 相关链接
+
+- [AstrBot 主仓库](https://github.com/AstrBotDevs/AstrBot)
+- [AstrBot 插件开发文档（中文）](https://docs.astrbot.app/dev/star/plugin-new.html)
+- [AstrBot 插件开发文档（英文）](https://docs.astrbot.app/en/dev/star/plugin-new.html)
+
+## 许可证
+
+本项目基于 [MIT](LICENSE) 许可证开源。
